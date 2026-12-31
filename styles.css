@@ -73,3 +73,73 @@ input,select{font-size:16px;min-height:44px}
  .thumb{height:78px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* June 2014 revival dashboard theme — Brickadia original skin */
+:root{--blue:#2d6b9b;--deep:#1e4f78;--sky:#eaf1f7;--gold:#f2cf62;--ink:#333;--muted:#77838d;--line:#cbd4dc}
+body{background:#e9e9e9;color:#333;font:13px Arial,Helvetica,sans-serif}
+.wrap{width:min(1000px,96%)}
+.top{background:linear-gradient(#3978a8,#245a84);border-bottom:1px solid #173f60;box-shadow:0 1px 3px #0002}
+.topin{height:54px;gap:22px}
+.brand{font-size:19px;letter-spacing:.3px}
+.brandmark{border-radius:2px;padding:3px 8px;background:#f3d36a;color:#29445a;border:1px solid #fff;box-shadow:inset 0 -2px #d6b14c}
+.top nav{gap:3px;align-self:stretch;align-items:stretch}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:#f5f9fc;font-size:13px;border-left:1px solid #ffffff18;border-right:1px solid #173f6020}
+.top nav a:hover{background:#ffffff19;text-decoration:none}
+#accountbar .small{border-radius:2px;box-shadow:none;padding:7px 11px}
+.hero{background:#f7f9fb;color:#34495e;border-bottom:1px solid #cbd4dc}
+.heroin{min-height:145px;padding:17px 22px;justify-content:flex-start}
+.hero h1{font-size:27px;line-height:1.15;margin:5px 0;color:#315b7c}
+.hero h1 span{color:#3979a8}
+.hero p{max-width:650px;color:#687987;font-size:13px;line-height:1.5;margin:8px 0}
+.hero .eyebrow{color:#7890a4;letter-spacing:1px}
+.heroactions{margin-top:10px}
+.heroactions .button{border-radius:2px;box-shadow:inset 0 -2px #0002;padding:8px 13px;font-size:12px}
+.heroart{display:none}
+.layout{grid-template-columns:minmax(0,1fr) 270px;gap:16px;padding-top:17px;padding-bottom:35px}
+.sectionhead{background:#dce8f1;border:1px solid #bdcbd7;border-bottom:2px solid #9eb2c3;padding:8px 10px;margin:0 0 10px;align-items:center}
+.sectionhead h2{font-size:17px;color:#315b7c;margin:2px 0 0}
+.sectionhead .eyebrow{color:#69849b;font-size:9px}
+.sectionhead>.muted{color:#738391}
+.gamegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.gamecard,.panel,.badgecard{border-radius:2px;box-shadow:0 1px 2px #0000000d}
+.gamecard{border-color:#c8d1d9}
+.thumb{height:105px;background:linear-gradient(135deg,#c7d9e8,#e9eff4);border-bottom:1px solid #d2dce4}
+.gamecard h3{color:#32648c;font-size:13px}
+.gamecard p{font-size:11px}
+.panel{border-color:#c6d0d9;padding:13px}
+.panel h3{font-size:15px;color:#315b7c;border-bottom:1px solid #e1e6eb;padding-bottom:7px}
+.panel p{font-size:12px}
+.button{border-radius:2px;box-shadow:inset 0 -2px #0002}
+.blue{background:#3976a4}
+.yellow{background:#f1ce58;color:#463b1b}
+.plain{border-radius:2px}
+.badgegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.badgecard{border-color:#cbd4dc;background:#fff}
+.badgeicon{border-radius:2px;background:#edf3f8;border:1px solid #dce5ec}
+input,select{border-radius:2px;border-color:#c4ced7}
+.modalbox{border-radius:3px}
+footer{background:#dfe5ea;border-top:1px solid #c8d1d9}
+.footin b{color:#3b6689}
+.empty{border-radius:2px;background:#fff}
+@media(max-width:760px){
+ .topin{height:auto;min-height:54px;gap:8px}
+ .top nav a{padding:9px 10px}
+ .layout{display:flex;flex-direction:column}
+ .hero .heroin{min-height:0;padding:22px 5%}
+ .hero h1{font-size:25px}
+ .gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .badgegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 20px)}
+ .topin{padding:8px 0 6px}
+ .top nav{gap:4px}
+ .top nav a{padding:8px 10px;font-size:12px}
+ .layout{padding-top:13px;gap:8px}
+ .sectionhead h2{font-size:16px}
+ .gamegrid{gap:8px}
+ .thumb{height:82px}
+ .badgegrid{grid-template-columns:1fr}
+ .panel{padding:12px}
+}

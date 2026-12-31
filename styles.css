@@ -143,3 +143,83 @@ footer{background:#dfe5ea;border-top:1px solid #c8d1d9}
  .badgegrid{grid-template-columns:1fr}
  .panel{padding:12px}
 }
+
+/* Classic June 2014 home dashboard layout */
+body{background:#fff;color:#333;font:13px Arial,Helvetica,sans-serif}
+.wrap{width:min(1050px,96%)}
+.top{background:linear-gradient(#2864a3,#17477f);border-bottom:0;box-shadow:none}
+.topin{height:36px;gap:12px}
+.brand{font-size:0;min-width:115px}
+.brandmark{font-size:19px;font-style:italic;font-weight:900;letter-spacing:-1px;color:#fff;background:transparent;border:0;padding:0;text-shadow:1px 2px #8a1616,-1px -1px #fff;box-shadow:none}
+.top nav{gap:0}
+.top nav a{font-size:12px;padding:0 7px;border:0}
+#accountbar{font-size:11px}
+#accountbar .small{font-size:11px;min-height:25px;padding:4px 8px;border-radius:2px}
+.subnav{height:25px;background:#242424;color:#eee;border-bottom:1px solid #111}
+.subnav .wrap{height:25px;display:flex;align-items:center;gap:17px;overflow:hidden;white-space:nowrap}
+.subnav a{color:#eee;text-decoration:none;font-size:11px}
+.subnav a:hover{text-decoration:underline}
+.adtop{height:130px;max-width:850px;margin:0 auto;padding-top:25px;color:#777;font-size:9px}
+.adbanner{height:75px;display:flex;align-items:center;justify-content:center;gap:22px}
+.adbanner strong{font-size:27px;color:#fff;text-shadow:-1px -1px #777,1px 1px #777,2px 2px #aaa;letter-spacing:-1px}
+.adbanner span{background:linear-gradient(#ff6868,#c80000);border:4px solid #ddd;border-radius:28px;color:white;font-weight:bold;font-size:15px;letter-spacing:1px;padding:8px 24px;box-shadow:0 2px 3px #999}
+.adbanner b{font-size:38px;color:#111}
+.home{padding-top:5px;padding-bottom:45px}
+.welcome{font-size:24px;margin:8px 0 22px 10px;color:#333}
+.dashboard{display:grid;grid-template-columns:205px minmax(350px,1fr) 205px;gap:10px;align-items:start}
+.leftcol{border-right:1px solid #ccc;padding-right:8px;min-height:700px}
+.avatarbox{height:205px;position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #ccc}
+.avatarfigure{width:100px;height:150px;position:relative;display:flex;align-items:center;flex-direction:column;padding-top:10px}
+.avatarhead{width:43px;height:43px;background:#222;border:3px solid #111;box-shadow:inset 0 -10px #141414}
+.avatartorso{width:60px;height:55px;background:#11c83c;border:4px solid #111;margin-top:2px}
+.avatarlegs{width:60px;height:45px;background:linear-gradient(90deg,#111 45%,#222 45%,#222 55%,#111 55%);border:3px solid #111}
+.tiny{font-size:10px;padding:4px 8px;min-height:22px;border:1px solid #aaa;border-radius:0;background:#f4f4f4;color:#222;box-shadow:none}
+.avatarbox .tiny{position:absolute;bottom:8px;right:0}
+.sideblock{padding:10px 8px;border-bottom:1px solid #ccc}
+.sideblock h3,.rightblock h3{font-size:13px;margin:0 0 10px;color:#333}
+.sideblock>a{display:block;color:#064b9c;text-decoration:none;font-size:11px;line-height:1.45;margin:0 0 8px}
+.sideblock .more,.rightblock .more{margin-top:10px}
+.sideblock h3 .tiny{float:right}
+.friendline{font-size:11px;margin:12px 0}
+.friendline b{color:#0751a2}
+.feedcol{border-right:1px solid #ccc;padding:0 10px 25px 0;min-height:700px}
+.statusbox{display:flex;gap:7px;padding:4px;background:#eee;border:1px solid #ddd}
+.statusbox input{margin:0;min-height:25px;height:25px;padding:4px 7px;border:1px solid #aaa;font-size:12px;border-radius:0}
+.statusbox .tiny{height:25px;min-width:65px}
+.feedtitle{font-size:24px;font-weight:normal;margin:10px 0 0;padding:0 0 10px;border-bottom:1px solid #ddd}
+.feeditem{display:flex;gap:10px;min-height:86px;padding:12px 6px;border-bottom:1px solid #ddd}
+.miniavatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;font-size:26px}
+.feeditem a,.recentgame a{font-size:12px;color:#064b9c;text-decoration:none;font-weight:bold}
+.feeditem p{font-size:12px;margin:4px 0;color:#333}
+.feeditem small,.recentgame small{font-size:10px;color:#888}
+.feedgames{margin-top:22px}
+.feedgames .sectionhead{background:#e8edf2;border:1px solid #ccd5dd;padding:7px 9px}
+.feedgames .sectionhead h2,.feedcol>.sectionhead h2{font-size:16px}
+.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.thumb{height:75px}
+.badgegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.badgecard{padding:8px;gap:7px}
+.badgeicon{width:32px;height:32px;flex:0 0 32px;font-size:19px}
+.badgecard b{font-size:11px}
+.badgecard p{font-size:10px}
+.rightcol{padding:10px 0 20px}
+.rightblock{padding:0 0 12px;border-bottom:1px solid #ddd}
+.rightblock h3{margin-bottom:10px}
+.recentgame{display:flex;gap:9px;align-items:center;margin:0 0 8px}
+.recentgame>span{width:43px;height:32px;display:grid;place-items:center;background:#d8e5ef;border:1px solid #ddd;font-size:18px}
+.recentgame div{display:flex;flex-direction:column;gap:3px}
+.rightblock .more{display:block;color:#064b9c;text-decoration:none;font-size:11px}
+.rightad{text-align:center;padding:20px 10px 10px;font-weight:bold;line-height:1.4}
+.adpicture{height:260px;margin:10px auto 4px;max-width:145px;background:linear-gradient(#d5d5d5 0 33%,#aaa 33% 66%,#ddd 66%);display:grid;place-items:center;font-size:35px}
+.rightad small{display:block;text-align:left;font-size:9px;color:#777;font-weight:normal}
+.panel{border-radius:0;box-shadow:none;border-color:#ccc}
+.panel h3{font-size:13px}
+.authpanel{margin-top:8px}
+#profile-panel,#admin-panel{margin-top:8px}
+#admin-panel{overflow:hidden}
+footer{background:#17447f;color:#e4edf7;border:0;text-align:center;min-height:110px;padding:18px 10px}
+.footlinks{font-size:11px;margin:5px auto 12px;color:#fff}
+.smalllinks{font-size:9px;color:#d4e0ef}
+.copyright{border-top:1px solid #7891b2;max-width:850px;margin:22px auto 0;padding-top:10px;color:#9eb4d0;font-size:9px}
+@media(max-width:850px){.dashboard{grid-template-columns:170px minmax(0,1fr) 180px;gap:8px}.adbanner strong{font-size:22px}.subnav .wrap{gap:12px}}
+@media(max-width:650px){.wrap{width:calc(100% - 18px)}.topin{height:auto;min-height:38px;flex-wrap:wrap;padding:5px 0}.brand{min-width:auto}.top nav{order:3;width:100%;overflow-x:auto;min-height:28px}.top nav a{white-space:nowrap;padding:0 7px}.subnav{overflow:hidden}.subnav .wrap{overflow-x:auto}.adtop{height:95px;padding-top:12px}.adbanner{gap:8px;height:60px}.adbanner strong{font-size:16px}.adbanner span{font-size:10px;padding:6px 10px;border-width:2px}.adbanner b{font-size:24px}.welcome{font-size:20px;margin:5px 0 15px}.dashboard{display:flex;flex-direction:column;gap:12px}.leftcol,.feedcol{width:100%;min-height:0;border:0;padding:0}.avatarbox{height:115px}.avatarfigure{transform:scale(.65);transform-origin:center}.sideblock{display:none}.feedcol{order:1}.leftcol{order:0}.rightcol{order:2;width:100%;padding:0}.feedtitle{font-size:21px}.feeditem{min-height:72px}.rightad{display:none}.rightblock{padding:10px;border:1px solid #ddd}.authpanel{margin-top:8px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.badgegrid{grid-template-columns:1fr}.feedcol>.sectionhead{margin-top:12px}}

@@ -106,7 +106,7 @@ body[data-page="avatar"] .avatarfigure{transform:scale(1.5)}
 .page-heading{font-size:23px;font-weight:normal;color:#315a7e;border-bottom:1px solid #dce3e9;padding:8px 0;margin:0 0 12px}
 </style>
 <script>
-(()=>{const allowed=['home','games','catalog','avatar','groups','develop','forum','profile','friends','inventory'];const p=new URLSearchParams(location.search).get('page')||'home';document.body.dataset.page=allowed.includes(p)?p:'home';const labels={home:'Home',games:'Games',catalog:'Catalog',avatar:'Character',groups:'Groups',develop:'Develop',forum:'Forum',profile:'Profile',friends:'Friends',inventory:'Inventory'};document.title='RetroBlox — '+(labels[document.body.dataset.page]||'Home');})();
+document.addEventListener('DOMContentLoaded',()=>{const allowed=['home','games','catalog','avatar','groups','develop','forum','profile','friends','inventory'];const p=new URLSearchParams(location.search).get('page')||'home';document.body.dataset.page=allowed.includes(p)?p:'home';const labels={home:'Home',games:'Games',catalog:'Catalog',avatar:'Character',groups:'Groups',develop:'Develop',forum:'Forum',profile:'Profile',friends:'Friends',inventory:'Inventory'};document.title='RetroBlox — '+(labels[document.body.dataset.page]||'Home');});
 </script>
 </head><body>
 <header class="top"><div class="wrap topin"><a class="brand" href="?page=home">RetroBlox</a><nav><a href="?page=home">Home</a><a href="?page=games">Games</a><a href="?page=catalog">Catalog</a><a href="?page=avatar">Avatar</a><a href="?page=groups">Groups</a><a href="?page=develop">Develop</a><a href="?page=forum">Forum</a></nav><div id="accountbar"><button class="small light" id="open-login">Log In</button><button class="small yellow" id="open-signup">Sign Up</button></div></div></header>

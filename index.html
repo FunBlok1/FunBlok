@@ -37,12 +37,12 @@ function renderAccount(){
 }
 async function loadGames(){
  const {data,error}=await db.from('revival_games').select('id,title,description,status').eq('status','published').order('created_at',{ascending:false}).limit(12);
- const root=$('#games-list');if(error||!data?.length){root.innerHTML='<div class="empty">No published games yet. Be the first creator!</div>';return}
+ const root=$('#games-list');if(error){root.innerHTML='<div class="empty">Games could not load: '+esc(error.message)+'</div>';return}if(!data?.length){root.innerHTML='<div class="empty">No published games yet. Be the first creator!</div>';return}
  root.innerHTML=data.map(g=>'<article class="gamecard"><div class="thumb">🎮</div><h3>'+esc(g.title)+'</h3><p>'+esc(g.description||'A community creation.')+'</p></article>').join('');
 }
 async function loadBadges(){
- const [{data:badges},{data:earned}]=await Promise.all([db.from('revival_badges').select('id,name,description,icon').order('created_at'),user?db.from('revival_user_badges').select('badge_id').eq('user_id',user.id):Promise.resolve({data:[]})]);
- const got=new Set((earned||[]).map(x=>x.badge_id));
+ const [{data:badges,error:badgeError},{data:earned,error:earnedError}]=await Promise.all([db.from('revival_badges').select('id,name,description,icon').order('created_at'),user?db.from('revival_user_badges').select('badge_id').eq('user_id',user.id):Promise.resolve({data:[],error:null})]);
+ if(badgeError){$('#badge-list').innerHTML='<div class="empty">Badges could not load: '+esc(badgeError.message)+'</div>';return}const got=new Set((earned||[]).map(x=>x.badge_id));
  $('#badge-list').innerHTML=(badges||[]).map(b=>'<div class="badgecard"><div class="badgeicon">'+esc(b.icon||'🏅')+'</div><div><b>'+esc(b.name)+'</b><p>'+esc(b.description)+(got.has(b.id)?' · <strong>Earned</strong>':'')+'</p></div></div>').join('')||'<div class="empty">Badges are being prepared.</div>';
 }
 async function loadProfile(){
@@ -67,7 +67,7 @@ async function adminView(view){
   root.innerHTML='<p class="muted">Player management tools are being built. Staff can currently award badges and manage staff roles.</p>';
  }
 }
-$('#open-login').onclick=()=>showAuth('login');$('#open-signup').onclick=()=>showAuth('signup');$('#side-login').onclick=()=>showAuth('login');$('#side-signup').onclick=()=>showAuth('signup');$('#close-modal').onclick=closeAuth;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='open-login'||b.id==='side-login')showAuth('login');if(b.id==='open-signup'||b.id==='side-signup')showAuth('signup');if(b.id==='close-modal')closeAuth();});
 document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>showAuth(b.dataset.auth));
 document.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>adminView(b.dataset.admin));
 $('#auth-form').onsubmit=async e=>{e.preventDefault();const email=$('#auth-email').value.trim(),password=$('#auth-password').value;$('#auth-message').textContent='Please wait…';let result;
@@ -79,6 +79,6 @@ $('#auth-form').onsubmit=async e=>{e.preventDefault();const email=$('#auth-email
 };
 document.addEventListener('click',async e=>{if(e.target.id==='logout'){await db.auth.signOut();toast('Signed out');await refresh()}});
 $('#game-form').onsubmit=async e=>{e.preventDefault();if(!user){showAuth('login');return}const {error}=await db.from('revival_games').insert({owner_id:user.id,title:$('#game-title').value,description:$('#game-desc').value,status:'draft'});if(error)toast(error.message);else{toast('Game draft created');$('#game-form').reset()}};
-db.auth.onAuthStateChange(()=>setTimeout(refresh,0));
-await refresh();
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED')setTimeout(()=>refresh().catch(e=>toast('Could not refresh account: '+e.message)),0)});
+try{await refresh()}catch(error){console.error(error);toast('Website connected, but some data could not load: '+error.message)}
 </script><script>document.getElementById('status-share').addEventListener('click',()=>{const v=document.getElementById('status-text');if(v.value.trim()){const item=document.createElement('div');item.className='feeditem';item.innerHTML='<div class="miniavatar">🙂</div><div><a href="#profile-panel">You</a><p></p><small>Just now</small></div>';item.querySelector('p').textContent=v.value.trim();document.querySelector('.feedcol').insertBefore(item,document.querySelector('.feedgames'));v.value='';}});</script></body></html>

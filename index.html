@@ -85,11 +85,11 @@ $('#auth-form').onsubmit=async e=>{e.preventDefault();const email=$('#auth-email
  if(authMode==='signup')result=await db.auth.signUp({email,password});
  else result=await db.auth.signInWithPassword({email,password});
  if(result.error){$('#auth-message').textContent=result.error.message;return}
- if(authMode==='signup'&&!result.data.session){$('#auth-message').textContent='Check your email to confirm your account, then log in here.';return}
+ if(authMode==='signup'&&!result.data.session){$('#auth-message').textContent='Account created, but Supabase is still requiring email confirmation. Check the Email provider settings.';return}
  closeAuth();toast(authMode==='signup'?'Account created!':'Welcome back!');await refresh();await loadCommunity();
 };
 document.addEventListener('click',async e=>{if(e.target.id==='logout'){await db.auth.signOut();toast('Signed out');await refresh();await loadCommunity()}});
-$('#game-form').onsubmit=async e=>{e.preventDefault();if(!user){showAuth('login');return}const {error}=await db.from('revival_games').insert({owner_id:user.id,title:$('#game-title').value,description:$('#game-desc').value,status:'draft'});if(error)toast(error.message);else{toast('Game draft created');$('#game-form').reset()}};
+$('#game-form').onsubmit=async e=>{e.preventDefault();if(!user){showAuth('login');return}const {error}=await db.from('revival_games').insert({owner_id:user.id,title:$('#game-title').value,description:$('#game-desc').value,status:'draft'});if(error)toast(error.message);else{toast('Game draft created');$('#game-form').reset();await loadMyGames()}};
 db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED')setTimeout(()=>refresh().catch(e=>toast('Could not refresh account: '+e.message)),0)});
 
 async function loadCommunity(){
@@ -154,4 +154,4 @@ document.addEventListener('click',async e=>{
 });
 
 try{await refresh();await loadCommunity()}catch(error){console.error(error);toast('Website connected, but some data could not load: '+error.message)}
-</script><script>document.getElementById('status-share').addEventListener('click',()=>{const v=document.getElementById('status-text');if(v.value.trim()){const item=document.createElement('div');item.className='feeditem';item.innerHTML='<div class="miniavatar">🙂</div><div><a href="#profile-panel">You</a><p></p><small>Just now</small></div>';item.querySelector('p').textContent=v.value.trim();document.querySelector('.feedcol').insertBefore(item,document.querySelector('.feedgames'));v.value='';}});</script></body></html>
+</script><script>document.getElementById('status-share').addEventListener('click',async()=>{const v=document.getElementById('status-text');const body=v.value.trim();if(!body)return;if(!user){showAuth('login');return}const {error}=await db.from('revival_posts').insert({user_id:user.id,body});if(error){toast(error.message);return}v.value='';toast('Your update was published!');await loadForum()});</script></body></html>

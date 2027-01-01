@@ -60,6 +60,20 @@ main.wrap{background:#fff;border:1px solid #d1d9e0;padding:15px 16px 22px;box-sh
 footer{background:linear-gradient(#245b91,#173f66);border-top:4px solid #123c60}
 @media(max-width:700px){main.wrap{padding:12px 10px 18px}.dashboard{gap:12px}.avatarbox{border:1px solid #d7e0e8}.feedcol{padding:0}.community-title{margin-top:18px}.community-grid{gap:9px}.community-panel{padding:10px}.top nav a{font-size:11px}.rightcol{border-top:1px solid #dce3e9;padding-top:12px}}
 
+
+/* Single-file multi-page navigation */
+#page-root{width:100%;min-height:55vh}
+.rb-page{display:none;width:100%}
+.rb-page.active{display:block}
+.rb-page>.wrap{min-height:420px}
+.rb-page-heading{font-size:24px;font-weight:normal;color:#315a7e;border-bottom:1px solid #d9e1e8;padding:0 0 12px;margin:4px 0 16px}
+.rb-page-intro{font-size:12px;color:#687887;margin:-7px 0 16px}
+.rb-page .community-panel{margin:0 0 12px}
+.rb-page .gamegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rb-page .badgegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rb-page-nav-current{background:#174675!important}
+@media(max-width:700px){.rb-page .gamegrid,.rb-page .badgegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body>
 <header class="top"><div class="wrap topin"><a class="brand" href="#home">RetroBlox</a><nav><a href="#home">Home</a><a href="#games">Games</a><a href="#catalog">Catalog</a><a href="#create">Develop</a><a href="#groups-area">Groups</a><a href="#forum-area">Forum</a></nav><div id="accountbar"><button class="small light" id="open-login">Log In</button><button class="small yellow" id="open-signup">Sign Up</button></div></div></header>
 <div class="subnav"><div class="wrap"><a href="#profile-panel">Profile</a><a href="#profile-panel">Character</a><a href="#friends-area">Friends</a><a href="#groups-area">Groups</a><a href="#catalog">Inventory</a><a href="#create">Develop</a><a href="#games">Games</a><a href="#profile-panel">Account</a></div></div>
@@ -208,5 +222,49 @@ document.addEventListener('click',async e=>{
 });
 
 $('#status-share').addEventListener('click',async()=>{const v=$('#status-text');const body=v.value.trim();if(!body)return;if(!user){showAuth('login');return}const {error}=await db.from('revival_posts').insert({user_id:user.id,body});if(error){toast(error.message);return}v.value='';toast('Your update was published!');await loadForum()});
+
+/* Build distinct views while keeping every page in this one HTML file. */
+function setupSingleFilePages(){
+ const main=document.querySelector('main.wrap');
+ const root=document.createElement('div');root.id='page-root';
+ main.parentNode.insertBefore(root,main);
+ const makePage=(id,title,intro)=>{const page=document.createElement('section');page.className='rb-page';page.id='page-'+id;const wrap=document.createElement('main');wrap.className='wrap';if(title){const h=document.createElement('h1');h.className='rb-page-heading';h.textContent=title;wrap.append(h)}if(intro){const p=document.createElement('p');p.className='rb-page-intro';p.textContent=intro;wrap.append(p)}page.append(wrap);root.append(page);return wrap};
+ const home=makePage('home');
+ home.append(main);
+ const games=makePage('games','Games','Discover community creations on RetroBlox.');
+ const catalog=makePage('catalog','Player Badges','Collect achievements and show them off on your profile.');
+ const develop=makePage('develop','Develop','Create and manage your game listings.');
+ const groups=makePage('groups','Groups','Find your community and join groups.');
+ const forum=makePage('forum','Community Forum','Talk with other RetroBlox players.');
+ const profile=makePage('profile','My RetroBlox','Your profile, friends and inventory.');
+ const take=(selector,target)=>{const el=document.querySelector(selector);if(el)target.append(el)};
+ take('#games',games);take('#games-list',games);
+ take('#catalog',catalog);take('#badge-list',catalog);
+ take('#create',develop);take('#game-form',develop);
+ take('#groups-area',groups);
+ take('#forum-area',forum);
+ take('#profile-editor',profile);take('#friends-area',profile);take('#inventory-area',profile);take('#my-games-area',develop);
+ // Move the main page's small auth/profile/admin panels to the profile view.
+ take('#auth-panel',profile);take('#profile-panel',profile);take('#admin-panel',profile);
+ const pageForHash=h=>({ '#home':'home','#games':'games','#catalog':'catalog','#create':'develop','#groups-area':'groups','#forum-area':'forum','#community':'forum','#profile-panel':'profile','#profile-editor':'profile','#friends-area':'profile','#inventory-area':'profile','#my-games-area':'develop' }[h]||'home');
+ function showPage(id,updateHash=true){
+  const valid=['home','games','catalog','develop','groups','forum','profile'];if(!valid.includes(id))id='home';
+  document.querySelectorAll('.rb-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+  document.querySelectorAll('.top nav a,.subnav a').forEach(a=>{const dest=pageForHash(a.getAttribute('href'));a.classList.toggle('rb-page-nav-current',dest===id)});
+  if(updateHash&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'instant'});
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const hash=a.getAttribute('href');const id=pageForHash(hash);
+  if(['#home','#games','#catalog','#create','#groups-area','#forum-area','#community','#profile-panel','#profile-editor','#friends-area','#inventory-area','#my-games-area'].includes(hash)){
+   e.preventDefault();showPage(id);
+  }
+ });
+ const hash=location.hash;showPage(hash?pageForHash(hash):'home',false);
+ window.addEventListener('hashchange',()=>showPage(pageForHash(location.hash),false));
+}
+setupSingleFilePages();
+
 try{await refresh();await loadCommunity()}catch(error){console.error(error);toast('Website connected, but some data could not load: '+error.message)}
 </script></body></html>

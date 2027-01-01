@@ -61,12 +61,59 @@ footer{background:linear-gradient(#245b91,#173f66);border-top:4px solid #123c60}
 @media(max-width:700px){main.wrap{padding:12px 10px 18px}.dashboard{gap:12px}.avatarbox{border:1px solid #d7e0e8}.feedcol{padding:0}.community-title{margin-top:18px}.community-grid{gap:9px}.community-panel{padding:10px}.top nav a{font-size:11px}.rightcol{border-top:1px solid #dce3e9;padding-top:12px}}
 
 
-</style></head><body>
-<header class="top"><div class="wrap topin"><a class="brand" href="#home">RetroBlox</a><nav><a href="#home">Home</a><a href="#games">Games</a><a href="#catalog">Catalog</a><a href="#create">Develop</a><a href="#groups-area">Groups</a><a href="#forum-area">Forum</a></nav><div id="accountbar"><button class="small light" id="open-login">Log In</button><button class="small yellow" id="open-signup">Sign Up</button></div></div></header>
-<div class="subnav"><div class="wrap"><a href="#profile-panel">Profile</a><a href="#profile-panel">Character</a><a href="#friends-area">Friends</a><a href="#groups-area">Groups</a><a href="#catalog">Inventory</a><a href="#create">Develop</a><a href="#games">Games</a><a href="#profile-panel">Account</a></div></div>
+</style>
+<style>
+/* Real RetroBlox page navigation: each menu choice loads its own URL. */
+body[data-page]:not([data-page="home"]) .dashboard{display:block}
+body[data-page]:not([data-page="home"]) .leftcol,
+body[data-page]:not([data-page="home"]) .rightcol{display:none}
+body[data-page]:not([data-page="home"]) .feedcol{display:block;border:0;padding:0}
+body[data-page]:not([data-page="home"]) .community-title{display:none}
+body[data-page]:not([data-page="home"]) .community-grid{display:none}
+body[data-page]:not([data-page="home"]) #forum-area{display:none}
+body[data-page="home"] .community-title,
+body[data-page="home"] .community-grid,
+body[data-page="home"] #forum-area{display:none}
+body[data-page="home"] .feedcol{display:block}
+body[data-page="home"] .community-grid{display:none}
+body[data-page="games"] .feedcol>*:not(.feedgames){display:none!important}
+body[data-page="games"] .feedgames{display:block!important}
+body[data-page="catalog"] .feedcol>*:not(#catalog):not(#badge-list){display:none!important}
+body[data-page="catalog"] #catalog,body[data-page="catalog"] #badge-list{display:block!important}
+body[data-page="develop"] .feedcol>*:not(#create):not(#create + .panel){display:none!important}
+body[data-page="develop"] #create,body[data-page="develop"] #create + .panel{display:block!important}
+body[data-page="profile"],body[data-page="friends"],body[data-page="groups"],body[data-page="inventory"]{background:#e9edf1}
+body[data-page="profile"] .community-grid,
+body[data-page="friends"] .community-grid,
+body[data-page="groups"] .community-grid,
+body[data-page="inventory"] .community-grid{display:block!important}
+body[data-page="profile"] .community-grid>*:not(#profile-editor),
+body[data-page="friends"] .community-grid>*:not(#friends-area),
+body[data-page="groups"] .community-grid>*:not(#groups-area),
+body[data-page="inventory"] .community-grid>*:not(#inventory-area){display:none!important}
+body[data-page="profile"] #profile-editor,
+body[data-page="friends"] #friends-area,
+body[data-page="groups"] #groups-area,
+body[data-page="inventory"] #inventory-area{display:block!important}
+body[data-page="forum"] #forum-area{display:block!important;width:min(1040px,96%);margin:18px auto}
+body[data-page="forum"] .dashboard,body[data-page="forum"] .community-grid{display:none!important}
+body[data-page="avatar"] .dashboard{display:block}
+body[data-page="avatar"] .leftcol,body[data-page="avatar"] .rightcol{display:block}
+body[data-page="avatar"] .feedcol{display:none}
+body[data-page="avatar"] .leftcol{width:100%;border:0}
+body[data-page="avatar"] .avatarbox{height:280px}
+body[data-page="avatar"] .avatarfigure{transform:scale(1.5)}
+.page-heading{font-size:23px;font-weight:normal;color:#315a7e;border-bottom:1px solid #dce3e9;padding:8px 0;margin:0 0 12px}
+</style>
+<script>
+(()=>{const allowed=['home','games','catalog','avatar','groups','develop','forum','profile','friends','inventory'];const p=new URLSearchParams(location.search).get('page')||'home';document.body.dataset.page=allowed.includes(p)?p:'home';const labels={home:'Home',games:'Games',catalog:'Catalog',avatar:'Character',groups:'Groups',develop:'Develop',forum:'Forum',profile:'Profile',friends:'Friends',inventory:'Inventory'};document.title='RetroBlox — '+(labels[document.body.dataset.page]||'Home');})();
+</script>
+</head><body>
+<header class="top"><div class="wrap topin"><a class="brand" href="?page=home">RetroBlox</a><nav><a href="?page=home">Home</a><a href="?page=games">Games</a><a href="?page=catalog">Catalog</a><a href="?page=avatar">Avatar</a><a href="?page=groups">Groups</a><a href="?page=develop">Develop</a><a href="?page=forum">Forum</a></nav><div id="accountbar"><button class="small light" id="open-login">Log In</button><button class="small yellow" id="open-signup">Sign Up</button></div></div></header>
+<div class="subnav"><div class="wrap"><a href="?page=profile">Profile</a><a href="?page=avatar">Character</a><a href="?page=friends">Friends</a><a href="?page=groups">Groups</a><a href="?page=inventory">Inventory</a><a href="?page=develop">Develop</a><a href="?page=games">Games</a><a href="?page=profile">Account</a></div></div>
 <div class="adtop"><div class="adbanner"><strong>WELCOME TO RETROBLOX!</strong><span>PLAY TODAY</span><b>★</b></div><small>RetroBlox community</small></div>
 <main class="wrap"><h1 class="welcome" id="home">Welcome to RetroBlox!</h1><div class="dashboard">
-<aside class="leftcol"><div class="avatarbox"><div class="avatarfigure"><div class="avatarhead"></div><div class="avatartorso"></div><div class="avatarlegs"></div></div><button class="tiny">Enable 3D</button></div><section class="sideblock"><h3>RetroBlox News</h3><a href="#games">➜ Welcome to RetroBlox</a><a href="#catalog">➜ Collect player badges</a><a href="#create">➜ Create your first game</a><a class="more" href="#games">See More »</a></section><section class="sideblock" id="friends"><h3>My Best Friends</h3><p class="friendline">🧍 Sign in to see your friends.</p></section><div class="panel authpanel" id="auth-panel"><h3>Join RetroBlox</h3><p>Create an account to play, collect badges and meet other players.</p><button class="button wide" id="side-signup">Create Account</button><button class="button plain wide" id="side-login">Log In</button></div><div class="panel hidden" id="profile-panel"><h3>Your Profile</h3><p class="muted">Sign in to see your profile and badges.</p></div><div class="panel hidden" id="admin-panel"><h3>Administration</h3><div class="adminnav"><button data-admin="staff" class="selected">Staff</button><button data-admin="badges">Badges</button><button data-admin="players">Players</button></div><div id="admin-content"></div></div></aside>
+<aside class="leftcol"><div class="avatarbox"><div class="avatarfigure"><div class="avatarhead"></div><div class="avatartorso"></div><div class="avatarlegs"></div></div><button class="tiny">Enable 3D</button></div><section class="sideblock"><h3>RetroBlox News</h3><a href="?page=games">➜ Welcome to RetroBlox</a><a href="?page=catalog">➜ Collect player badges</a><a href="?page=develop">➜ Create your first game</a><a class="more" href="#games">See More »</a></section><section class="sideblock" id="friends"><h3>My Best Friends</h3><p class="friendline">🧍 Sign in to see your friends.</p></section><div class="panel authpanel" id="auth-panel"><h3>Join RetroBlox</h3><p>Create an account to play, collect badges and meet other players.</p><button class="button wide" id="side-signup">Create Account</button><button class="button plain wide" id="side-login">Log In</button></div><div class="panel hidden" id="profile-panel"><h3>Your Profile</h3><p class="muted">Sign in to see your profile and badges.</p></div><div class="panel hidden" id="admin-panel"><h3>Administration</h3><div class="adminnav"><button data-admin="staff" class="selected">Staff</button><button data-admin="badges">Badges</button><button data-admin="players">Players</button></div><div id="admin-content"></div></div></aside>
 <section class="feedcol"><div class="statusbox"><input id="status-text" placeholder="What are you up to?" maxlength="240"><button class="tiny" id="status-share" type="button">Share</button></div><h2 class="feedtitle">My Feed</h2><div class="feeditem"><div class="miniavatar">🧱</div><div><a href="#home">RetroBlox Team</a><p>Welcome to RetroBlox! Explore the community and discover classic-style games.</p><small>Welcome announcement</small></div></div><div class="feeditem"><div class="miniavatar">🎮</div><div><a href="#games">Community Games</a><p>Find something fun to play, or create a game listing of your own.</p><small>Community update</small></div></div><div class="feeditem"><div class="miniavatar">🏅</div><div><a href="#catalog">Player Badges</a><p>Earn achievements and build your badge collection.</p><small>Community update</small></div></div><div class="feedgames"><div class="sectionhead" id="games"><span class="eyebrow">DISCOVER</span><h2>Games</h2></div><div id="games-list" class="gamegrid"><div class="empty">Loading games…</div></div></div><div class="sectionhead" id="catalog"><span class="eyebrow">COLLECT</span><h2>Player Badges</h2></div><div id="badge-list" class="badgegrid"></div><div class="sectionhead" id="create"><span class="eyebrow">CREATE</span><h2>Develop</h2></div><div class="panel"><p>Have an idea for a game? Sign in and submit a game listing. The RetroBlox client and full creation tools are planned separately.</p><form id="game-form" class="inlineform"><input id="game-title" placeholder="Game name" maxlength="80" required><input id="game-desc" placeholder="Short description" maxlength="300"><button class="button">Create Draft</button></form></div></section>
 
 <aside class="rightcol"><section class="rightblock"><h3>Recently Played Games</h3><div class="recentgame"><span>🌋</span><div><a href="#games">Adventure</a><small>Community game</small></div></div><div class="recentgame"><span>🏙️</span><div><a href="#games">Brick City</a><small>Community game</small></div></div><div class="recentgame"><span>🚀</span><div><a href="#games">Space Explorers</a><small>Community game</small></div></div><a class="more" href="#games">See All »</a></section><section class="rightad"><b>BUILD. PLAY. SHARE.</b><div class="adpicture">🧱 🎮 🧍</div><small>RetroBlox community</small></section><section class="panel"><h3>Community Features</h3><p>Player profiles<br>Achievement badges<br>Community games<br>Friends and groups<br>Creator tools</p></section></aside></div></main>

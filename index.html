@@ -154,5 +154,6 @@ document.addEventListener('click',async e=>{
  if(b.dataset.gameDelete){if(!confirm('Delete this game listing?'))return;const {error}=await db.from('revival_games').delete().eq('id',b.dataset.gameDelete);if(error)toast(error.message);else{toast('Game listing deleted');await loadGames();await loadMyGames()}}
 });
 
+$('#status-share').addEventListener('click',async()=>{const v=$('#status-text');const body=v.value.trim();if(!body)return;if(!user){showAuth('login');return}const {error}=await db.from('revival_posts').insert({user_id:user.id,body});if(error){toast(error.message);return}v.value='';toast('Your update was published!');await loadForum()});
 try{await refresh();await loadCommunity()}catch(error){console.error(error);toast('Website connected, but some data could not load: '+error.message)}
-</script><script>document.getElementById('status-share').addEventListener('click',async()=>{const v=document.getElementById('status-text');const body=v.value.trim();if(!body)return;if(!user){showAuth('login');return}const {error}=await db.from('revival_posts').insert({user_id:user.id,body});if(error){toast(error.message);return}v.value='';toast('Your update was published!');await loadForum()});</script></body></html>
+</script></body></html>
